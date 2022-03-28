@@ -48,7 +48,7 @@ Cluster configuration file specifies the properties of a given cluster, based on
     addatoms = 1
     seed = 23456789
 
-    [post-processing]
+    [post-process]
     sphere-cut = 4.0
     indexdump = True
     add = basis 0 basis 0
@@ -66,6 +66,7 @@ In the `[post-process]` group
  - `add` item gives a number of instructions that lead to addition (non-random) of an atom at given position. Instructions can be written in chain of type `vector index`, where `vector` is one of `basis`, `planar`, `mbasis`, `mplanar` and `index` is an integer. The resultant position is the sum of the vectors given in the chain
  - `move` item gives the index of an occupied lattice point and moves the atom at this point by a vector that is a sum of chain of vectors in the same way as in the `add` instructions
  - `delete` item gives instructions for deletion of atom at the given lattice points
+ - `random-noise` item leads to addition of random Gaussian noise to each coordinate. The first argument gives the standard deviation of the noise and the second argument gives the random generator seed.
 
 ## Running gencluster program
 
