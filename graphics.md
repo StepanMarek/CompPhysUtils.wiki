@@ -30,6 +30,6 @@ There is a number of additional options available, all placed in the `[plot]` da
  - `fit-xmax`
  - `fit-dirty-run`
 
-Option `fit-points` determines the number of points used to visualise the fitter model. Default is two, which is enough only for constant/linear model, for all other models this has to be explicitly set.
+Option `fit-points` determines the number of points used to visualise the fitter model. Default is 100.
 
 Option `fit-dirty-run` does not optimize the parameters of the fit, instead just plots the fit using the `guessFunction` from the fit model.
