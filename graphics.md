@@ -8,16 +8,16 @@ After the transform step, data can be fitted with models stored in `fit_types` d
 
 Basic command for fitting is placed in the `[plot]` datagroup, and has the following syntax
 
-> fit = fit_type datapairIndex
+    fit = fit_type datapairIndex
 
 where `datapairIndex` is the index of the row of `cols` item in the `[plot]` datagroup. For example, we could have the following part of the configuration file
 
-> [plot]
-> type = scatter
-> cols = x 0 y 0
->        x 0 y2 0
-> fit = linear 0
->       quadratic 1
+    [plot]
+    type = scatter
+    cols = x 0 y 0
+           x 0 y2 0
+    fit = linear 0
+          quadratic 1
 
 which would fit the data consisting of `x 0` column as dependent variable and `y 0` column as independent variable with linear fit, and the other data with quadratic fit.
 
