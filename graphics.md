@@ -33,3 +33,13 @@ There is a number of additional options available, all placed in the `[plot]` da
 Option `fit-points` determines the number of points used to visualise the fitter model. Default is 100.
 
 Option `fit-dirty-run` does not optimize the parameters of the fit, instead just plots the fit using the `guessFunction` from the fit model.
+
+## insets
+
+It is possible to include additional axes in the graph by involving the insets. The command is placed in the `[plot]` group and has following syntax
+
+    inset = name_of_inset_config.cfg x y width height
+
+where `x`, `y`, `width` and `height` are the position and dimensions of the inset axes, both in the dimensions of the parent axes. All properties of the plot are then specified in a separate config file.
+
+So far, only a single inset is supported. The configuration file of the inset does not need to load the datasets again, it inherits the datasets used by the parent configuration file, even the ones generated in the parent configuration file.
