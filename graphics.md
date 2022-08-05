@@ -12,6 +12,8 @@ Transforms are predefined operations on the data columns that occur just before 
         scale 8 dataset other_column
     ...
 
+Custom transform operations can be defined in the `transforms` directory of the configuration directory.
+
 ## fitting data
 
 After the transform step, data can be fitted with models stored in `fit_types` directory. These modules contain function `fit`, which takes a dependent variable and arbitrary number of arguments. Furthermore, array called `paramNames` is given, which names the parameters for the display on the figure. Optionally, the module can include function `guess`, which takes dependent and independent variables as dataset (first and second column), and constructs a non-optimized, heuristic guess for the initial values of the parameters. For example, for linear fit, it might be good to approximate the gradient as difference between first and last point, etc.
