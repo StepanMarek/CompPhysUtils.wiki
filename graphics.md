@@ -2,6 +2,16 @@
 
 Graphics module is the main module used for plotting data. It contains routines for various plot types, fitting of data, simple transformations of data and importantly a proxy to combine commands.
 
+## transforms
+
+Transforms are predefined operations on the data columns that occur just before plotting the data. They are typically done on individual columns, unlike the combine operations, which are typically done on multiple columns. Furthermore, transforms are typically in-place, i.e. the column transformed is also the modified column. Examples are taking a logarithm of the values in the column. Transforms are evoked through `transform` field in `[plot]` group, e.g.
+
+    [plot]
+    ...
+    transform  = scale 10 dataset column
+        scale 8 dataset other_column
+    ...
+
 ## fitting data
 
 After the transform step, data can be fitted with models stored in `fit_types` directory. These modules contain function `fit`, which takes a dependent variable and arbitrary number of arguments. Furthermore, array called `paramNames` is given, which names the parameters for the display on the figure. Optionally, the module can include function `guess`, which takes dependent and independent variables as dataset (first and second column), and constructs a non-optimized, heuristic guess for the initial values of the parameters. For example, for linear fit, it might be good to approximate the gradient as difference between first and last point, etc.
