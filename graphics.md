@@ -2,6 +2,12 @@
 
 Graphics module is the main module used for plotting data. It contains routines for various plot types, fitting of data, simple transformations of data and importantly a proxy to combine commands.
 
+### styling options
+
+ - `font` - sets the font family that will be output in the figures
+ - `font-sze` - sets the font size, in pt
+ - `mathfont` - changes the default math font. Note that while `font` can be any font on the machine, `mathfont` is chosen from fonts covered by backend.
+
 ## transforms
 
 Transforms are predefined operations on the data columns that occur just before plotting the data. They are typically done on individual columns, unlike the combine operations, which are typically done on multiple columns. Furthermore, transforms are typically in-place, i.e. the column transformed is also the modified column. Examples are taking a logarithm of the values in the column. Transforms are evoked through `transform` field in `[plot]` group, e.g.
