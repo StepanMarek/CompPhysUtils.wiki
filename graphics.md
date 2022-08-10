@@ -5,7 +5,7 @@ Graphics module is the main module used for plotting data. It contains routines 
 ### styling options
 
  - `font` - sets the font family that will be output in the figures
- - `font-sze` - sets the font size, in pt
+ - `font-size` - sets the font size, in pt
  - `mathfont` - changes the default math font. Note that while `font` can be any font on the machine, `mathfont` is chosen from fonts covered by backend.
 
 ## transforms
