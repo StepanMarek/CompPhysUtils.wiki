@@ -35,7 +35,16 @@ Lattice configuration file consists of the symbol of the element, unit cell leng
         -1,-1,-1
 
 Item `real` of the `[vectors]` group gives all vectors that connect a single lattice points to other lattice points, so that the consecutive adding of lattice points at these locations recreates the whole crystal (example above is for the BCC lattice). Units of the vector components are the unit cell length.
+
 Item `representation` of the `[vectors]` group contains exactly the same information as `real`, but components of the vectors are not in the unit cell length - they are in arbitrary units, but they must be given as integer numbers. The representation basis is used to check during the generation process to check whether lattice point candidate is already present in the cluster.
+
+Item `base` can also include specific basis of atoms that is placed at each lattice point. This is achieved as
+
+    [base]
+    atomicbasis = 0,0,0 Na
+        0.5,0.5,0.5 Na
+    unit = 4.2906
+
 
 ## Cluster configuration file
 
