@@ -10,6 +10,14 @@ Graphics module is the main module used for plotting data. It contains routines 
  - `legend-pos` - description of placement of legend, e.g. `upper right`
  - `legend-cols` - number of columns in a legend - useful for fitting legend to wide but narrow spaces
 
+### output options
+
+Without additional info, graphics package will try to initiate interactive rendering of the figure created by the configuration file. Alternatively, one can provide `figfile` option in the `[plot]` group with following syntax
+
+    figfile = output_one.pdf output_two.png
+
+Same figure is plotted in each output file, but different formats of the output files are possible. This is useful for creating figures to multiple destinations (for example, different format might be required for webpage and for LaTeX document).
+
 ## transforms
 
 Transforms are predefined operations on the data columns that occur just before plotting the data. They are typically done on individual columns, unlike the combine operations, which are typically done on multiple columns. Furthermore, transforms are typically in-place, i.e. the column transformed is also the modified column. Examples are taking a logarithm of the values in the column. Transforms are evoked through `transform` field in `[plot]` group, e.g.
