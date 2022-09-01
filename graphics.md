@@ -58,12 +58,15 @@ There is a number of additional options available, all placed in the `[plot]` da
  - `fit-xmax`
  - `fit-dirty-run`
  - `fit-show-params`
+ - `fit-show-error`
 
 Option `fit-points` determines the number of points used to visualise the fitter model. Default is 100.
 
 Option `fit-dirty-run` does not optimize the parameters of the fit, instead just plots the fit using the `guessFunction` from the fit model.
 
 Option `fit-show-params` is set to `true` or `false`, defaults to `true` when unspecified, and leads to display of fit parameters in the graph.
+
+Option `fit-show-error` is similar to `fit-show-params`, but only references the error part of the fitted parameters.
 
 ## insets
 
