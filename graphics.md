@@ -7,8 +7,8 @@ Graphics module is the main module used for plotting data. It contains routines 
  - `font` - sets the font family that will be output in the figures
  - `font-size` - sets the font size, in pt
  - `mathfont` - changes the default math font. Note that while `font` can be any font on the machine, `mathfont` is chosen from fonts covered by backend.
- - `legend-pos` - description of placement of legend, e.g. `upper right`
- - `legend-cols` - number of columns in a legend - useful for fitting legend to wide but narrow spaces
+ - `legend-pos` - description of placement of legend, e.g. `upper right`. Can be either a single entry or multiple lines, each with single position. The number of lines has to be the same as number of plotted and fitted columns of the dataset, i.e. for 2 plots and 1 fit, 3 locations need to be specified. The legends at the same locations are grouped together.
+ - `legend-cols` - number of columns in a legend - useful for fitting legend to wide but narrow spaces. Single number or multiple lines, with each line determining number of columns for each unique legend position. Default number is 1.
 
 ### output options
 
