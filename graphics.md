@@ -59,6 +59,7 @@ There is a number of additional options available, all placed in the `[plot]` da
  - `fit-dirty-run`
  - `fit-show-params`
  - `fit-show-error`
+ - `fit-colorCycle`
 
 Option `fit-points` determines the number of points used to visualise the fitter model. Default is 100.
 
