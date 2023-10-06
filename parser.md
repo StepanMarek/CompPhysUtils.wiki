@@ -88,4 +88,3 @@ More specialised combine_commands are
 
  - `map-to-fermi-window` - Map energies to value of Fermi/transport window, which gives probability of a transport channel at given energy to be open/unblocked by either electrode.
  - `tm-orbital-sum` - Create an orthogonal sum of molecular orbitals in TURBOMOLE
- - ``
