@@ -9,6 +9,21 @@ One of the primary ways to access the parser module is through the dataset files
 
 Here, the `x_coords` is the name of the dataset that is used for it after loading, `coords.xyz` is the name of the file containing data parser to parser named `coords-xyz`. After the parser is done, further post-processing code `level-spacing` is called on the loaded dataset.
 
+### Available parser codes
+
+ - `coord-xyz` - reads and writes coordinate datasets in the XYZ format. The coordinate datasets have 4 columns, first three columns correspond to atomic positions and last column is lowercase name of the element.
+ - `coord-tm` - reads and writes the coordinate datasets in the TURBOMOLE format.
+ - `coord-aims` - reads and writes the coordinate datasets in the FHI-AIMS format.
+ - `coord-cub` - reads and writes the coordinate datasets in the Gaussian cube (.cub) format. WORK IN PROGRESS
+ - `cols` - reads and writes the datasets in text columns
+ - `csv` - reads and writes the datasets in CSV format, with option to choose the delimiter
+ - `image` - uses matplotlib to read raster image data
+
+Some more specialized codes are also included
+
+ - `eiger` - reads the occupation and energy of MOs from the TURBOMOLE eiger file
+ - `tm-mos` - reads the energy and basis components of the molecular orbitals from the TURBOMOLE mos file
+
 ### Available post-processing codes
 
 Post processing codes available are
