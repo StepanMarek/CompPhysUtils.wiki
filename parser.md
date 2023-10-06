@@ -58,11 +58,11 @@ Custom post-process commands can be added to `~/.config/compphysutils/post_proce
 
 ## Combine commands
 
-In the plot config files or combine config files (which are subset of them), one can define data transformations that are saved to separate datasets. One can also use datasets extracted from multiple files to combine them into single dataset. The key section here is the `[data]` section in the config file. This section has the following keywords
+In the plot config files or combine config files (which are subset of them), one can define data transformations that are saved to separate datasets. One can also use datasets extracted from multiple files to combine them into single dataset. The key section here is the `[data]` section in the config file. An example is given below for dataset `a`, which contains single column with values `1,2` and dataset `b` with single column and values `3,4`.
 
- - `combine` - defines combine commands to execute. Each indented newline is interpreted as additional command. Commands are executed sequentially. For example, if we have dataset `a`, which contains single column with values `1,2` and dataset `b` with single column and values `3,4`, we could get the sum of these columns, elementwise, by calling
-```
     [data]
     combine = sum sum_of_a_b a 0 b 0
-```
-which would result in creation of new dataset `sum_of_a_b` with single column of values `4,6`.
+
+which would result in creation of new dataset `sum_of_a_b` with single column of values `4,6`. This section has the following keywords
+
+ - `combine` - defines combine commands to execute. Each indented newline is interpreted as additional command. Commands are executed sequentially. For example, if we have dataset `a`, which contains single column with values `1,2` and dataset `b` with single column and values `3,4`, we could get the sum of these columns, elementwise, by calling
