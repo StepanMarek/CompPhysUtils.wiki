@@ -24,6 +24,20 @@ Some more specialized codes are also included
  - `eiger` - reads the occupation and energy of MOs from the TURBOMOLE eiger file
  - `tm-mos` - reads the energy and basis components of the molecular orbitals from the TURBOMOLE mos file
 
+### Specification of custom parser codes
+
+Custom parser scripts can be placed in the `~/.config/compphysutils/parsers` directory, and have the following required fields
+
+ - `line(datarow, *parserObjects)` or `file(dataset, *parserObjects)` - functions that are given the data from the dataset line by line (which makes sense for example for the csv format) or as a whole file, and return the row of data that is to be appended to the constructed dataset (`line` function) or the whole constructed dataset (`file` function). `line` function can return `False` for the line to be skipped - no data will be appended to the constructed dataset from the current read line.
+
+These fields are optional, but can greatly improve functionality of the parser
+
+ - `initParserObjects(parserArgs)` - initialize array of objects that are kept throughout parsing of the file. Useful for defining units/keeping track of reading state.
+ - `writeLine(datarow, *writerObjects)` or `writeFile` - effectively inverse of `line` and `file`, allows for saving of datasets in the given format
+ - `initWriterObjects(writerArgs)` - initialize objects for the write functions
+ - `argDefaults` - default arguments supplied to the `initParserObjects` function when no arguments are given by the user
+ - `writeHeaders` and `writeFooters` - specific write functions called at the beginning and end of the file, which helps keeping the `writeLine` and `writeFile` functions clean
+
 ### Available post-processing codes
 
 Post processing codes available are
