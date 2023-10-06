@@ -66,3 +66,26 @@ In the plot config files or combine config files (which are subset of them), one
 which would result in creation of new dataset `sum_of_a_b` with single column of values `4,6`. This section has the following keywords
 
  - `combine` - defines combine commands to execute. Each indented newline is interpreted as additional command. Commands are executed sequentially. For example, if we have dataset `a`, which contains single column with values `1,2` and dataset `b` with single column and values `3,4`, we could get the sum of these columns, elementwise, by calling
+ - `datasetfiles` - read datasets from the listed config files. One can still define the datasets in this (combine) config file as well, and these overwrite the datasets loaded from the `datasetfiles`
+ - `savepoint context dataset parser [parserArgs] [--] targetFilename` - saves the dataset in given context in the format supplied by `parser`, to file `targetFilename`. Relevant context for this is `combine`, which saves the dataset after all combine commands have been executed.
+
+### Available combine_commands
+
+ - `average [--stderr] new_name columns_to_average` - averages the dataset values elementwise, i.e. for 7 different given columns, 1 columns is given, where each value in the column is average of 7 values supplied in the rows. Can also calculate standard error of the average.
+ - `difference [--abs] new_name positive_column negative_column` - difference of two columns of datasets
+ - `integrate-field-axis` - Integrates the unrolled meshgrid along a chosen axis
+ - `join` - joins all columns of given datasets into a single new dataset
+ - `join-partial` - joins selected columns of given datasets into a singe new dataset
+ - `roll-extract` - rolls away an axis in unrolled meshgrid
+ - `scale` - scales columns by given scalar
+ - `sum` - sums columns together into a new dataset
+ - `thermal-average` - produces single value created by averaging over values with weights given by Boltzmann distribution
+ - `translate` - translates the column data by given amount
+ - `union` - appends values of columns together, i.e. for two columns with 4 values, create a single column of 8 values
+ - `union-partial` - same as union, but only for a given subset of columns
+
+More specialised combine_commands are
+
+ - `map-to-fermi-window` - Map energies to value of Fermi/transport window, which gives probability of a transport channel at given energy to be open/unblocked by either electrode.
+ - `tm-orbital-sum` - Create an orthogonal sum of molecular orbitals in TURBOMOLE
+ - ``
