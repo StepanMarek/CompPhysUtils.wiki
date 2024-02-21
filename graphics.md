@@ -52,7 +52,7 @@ which would fit the data consisting of `x 0` column as dependent variable and `y
 There is a number of additional options available, all placed in the `[plot]` datagroup.
 
  - `fit-points`
- - `fit-label`
+ - `fit-labels`
  - `params-placement`
  - `fit-xmin`
  - `fit-xmax`
