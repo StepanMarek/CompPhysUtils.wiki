@@ -4,11 +4,42 @@ Graphics module is the main module used for plotting data. It contains routines 
 
 ### styling options
 
+**Axes**
+
+ - `xlabel` - label of the x-axis
+ - `ylabel` - label of the y-axis
+ - `xlim` - lower and upper (respectively) bounds of x-axis
+ - `ylim` - lower and upper (respectively) bounds of the y-axis
+ - `xticks` - dataset containing the tick positions (first column) and tick labels (second column) of the ticks for x-axis
+ - `yticks` - dataset containing the tick positions (first column) and tick labels (second column) of the ticks for y-axis
+ - `axis-width` - width of the axes lines
+ - `hide-axes` - do not show any axes info, just the plot
+
+**Legends**
+
+ - `legend` - whether to include the legend in the graph (default : `True`)
+ - `legend-pos` - description of placement of legend, e.g. `upper right`. Can be either a single entry or multiple lines, each with single position. The number of lines has to be the same as number of plotted and fitted columns of the dataset, i.e. for 2 plots and 1 fit, 3 locations need to be specified. The legends at the same locations are grouped together. The fit plots come before the normal plots in legend position order.
+ - `legend-cols` - number of columns in a legend - useful for fitting legend to wide but narrow spaces. Single number or multiple lines, with each line determining number of columns for each unique legend position. Default number is 1.
+ - `labels` - labels to use with the plotted datasets, one dataset label per line (to allow for spaces in labels)
+
+**Fonts**
+
  - `font` - sets the font family that will be output in the figures
  - `font-size` - sets the font size, in pt
  - `mathfont` - changes the default math font. Note that while `font` can be any font on the machine, `mathfont` is chosen from fonts covered by backend.
- - `legend-pos` - description of placement of legend, e.g. `upper right`. Can be either a single entry or multiple lines, each with single position. The number of lines has to be the same as number of plotted and fitted columns of the dataset, i.e. for 2 plots and 1 fit, 3 locations need to be specified. The legends at the same locations are grouped together. The fit plots come before the normal plots in legend position order.
- - `legend-cols` - number of columns in a legend - useful for fitting legend to wide but narrow spaces. Single number or multiple lines, with each line determining number of columns for each unique legend position. Default number is 1.
+
+**Figure options**
+
+ - `fig-width-inches` - figure width in inches
+ - `fig-height-inches` - figure height in inches
+ - `figfile` - name of the target figure file. If not provided, try to initiate interactive matplotlib view.
+ - `dpi` - point density for rasterized output formats
+
+**Plot styling**
+
+ - `colorCycle` - matplotlib colors, separated by whitespace, which are cycled through for dataset plottting, e.g. `b` uses blue for all plotted datasets, `g r` alternates between green and red and `tab:blue tab:orange c` uses the tableau blue, orange and standard cyan colors in sequence
+ - `linestyleCycle` - for graphs with lines, matplotlib style string for the line, e.g. "-" for solid line, "--" for dashed and ":" for dotted
+ - `markerstyleCycle` - for graphs with markers, matplotlib style string for the marker, e.g. "o" for dots
 
 ### output options
 
@@ -77,4 +108,8 @@ It is possible to include additional axes in the graph by involving the insets. 
 
 where `x`, `y`, `width` and `height` are the position and dimensions of the inset axes, both in the dimensions of the parent axes. All properties of the plot are then specified in a separate config file.
 
-So far, only a single inset is supported. The configuration file of the inset does not need to load the datasets again, it inherits the datasets used by the parent configuration file, even the ones generated in the parent configuration file.
+Several insets are supported, each on a new line. The configuration file of the inset does not need to load the datasets again, it inherits the datasets used by the parent configuration file, even the ones generated in the parent configuration file. Insets are evaluated recursively, i.e. if inset is used in the plot configuration file that is included as inset, it is also evaluated.
+
+Similarly to insets, one can use `overlay`, difference being that the configured axes of the parent plot are used. More overlays can be included on separate lines.
+
+Finally, one can use `twinx` to include a plot that uses the same x-axis as the parent plot, but separate y-axis. Only a single `twinx` plot is supported.
