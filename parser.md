@@ -26,7 +26,7 @@ Some more specialized codes are also included
 
 ### Specification of custom parser codes
 
-Custom parser scripts can be placed in the `~/.config/compphysutils/parsers` directory, and have the following required fields
+Custom parser scripts can be placed in the `~/.config/compphysutils/parsers` directory, and have the following required members
 
  - `line(datarow, *parserObjects)` or `file(dataset, *parserObjects)` - functions that are given the data from the dataset line by line (which makes sense for example for the csv format) or as a whole file, and return the row of data that is to be appended to the constructed dataset (`line` function) or the whole constructed dataset (`file` function). `line` function can return `False` for the line to be skipped - no data will be appended to the constructed dataset from the current read line.
 
