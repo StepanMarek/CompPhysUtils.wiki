@@ -11,7 +11,9 @@ Graphics module is the main module used for plotting data. It contains routines 
  - `xlim` - lower and upper (respectively) bounds of x-axis
  - `ylim` - lower and upper (respectively) bounds of the y-axis
  - `xticks` - dataset containing the tick positions (first column) and tick labels (second column) of the ticks for x-axis
+    - to completely hide the x-ticks, set `hide-xticks = False`
  - `yticks` - dataset containing the tick positions (first column) and tick labels (second column) of the ticks for y-axis
+    - to completely hide the x-ticks, set `hide-yticks = False`
  - `axis-width` - width of the axes lines
  - `hide-axes` - do not show any axes info, just the plot
 
